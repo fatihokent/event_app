@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreGalleryRequest;
 use App\Models\Gallery;
-use Illuminate\Http\Request;
 
 class GalleryController extends Controller
 {
@@ -12,8 +12,8 @@ class GalleryController extends Controller
         return Gallery::all();
     }
 
-    public function store(Request $request)
+    public function store(StoreGalleryRequest $request)
     {
-        return Gallery::create($request->all());
+        return Gallery::create($request->validated());
     }
 }

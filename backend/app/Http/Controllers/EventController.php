@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreEventRequest;
 use App\Models\Event;
-use Illuminate\Http\Request;
 
 class EventController extends Controller
 {
@@ -12,15 +12,23 @@ class EventController extends Controller
         return Event::all();
     }
 
-    public function store(Request $request)
+    public function store(StoreEventRequest $request)
     {
-        $validated = $request->validate([
-            'title' => 'required',
-            'description' => 'required',
-            'date' => 'required',
-            'location' => 'required',
-        ]);
+        return Event::create($request->validated());
+    }
 
-        return Event::create($validated);
+    public function update(StoreEventRequest $request, int $id)
+    {
+        $event = Event::findOrFail($id);
+        $event->update($request->validated());
+
+        return $event;
+    }
+
+    public function destroy(int $id)
+    {
+        Event::findOrFail($id)->delete();
+
+        return response()->json(['message' => 'Evenement supprime.']);
     }
 }

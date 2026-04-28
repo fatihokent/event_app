@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreServiceRequest;
 use App\Models\Service;
-use Illuminate\Http\Request;
 
 class ServiceController extends Controller
 {
@@ -12,8 +12,23 @@ class ServiceController extends Controller
         return Service::all();
     }
 
-    public function store(Request $request)
+    public function store(StoreServiceRequest $request)
     {
-        return Service::create($request->all());
+        return Service::create($request->validated());
+    }
+
+    public function update(StoreServiceRequest $request, int $id)
+    {
+        $service = Service::findOrFail($id);
+        $service->update($request->validated());
+
+        return $service;
+    }
+
+    public function destroy(int $id)
+    {
+        Service::findOrFail($id)->delete();
+
+        return response()->json(['message' => 'Service supprime.']);
     }
 }
