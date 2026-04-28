@@ -1,0 +1,42 @@
+.hero {
+  height: 90vh;
+  background: url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3") center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.hero-content {
+  text-align: center;
+  background: rgba(0,0,0,0.5);
+  padding: 40px;
+}
+
+.services-grid {
+  display: flex;
+  gap: 30px;
+}
+
+.service-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  flex: 1;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.service-card img {
+  width: 100%;
+}
+
+.why {
+  background: #111;
+  color: white;
+  text-align: center;
+}
+
+.why-grid {
+  display: flex;
+  justify-content: space-around;
+}
